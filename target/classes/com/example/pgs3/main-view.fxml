@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.pgs3.MainController"
+      style="-fx-background-color: white;">
+
+    <!-- Шапка -->
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-background-color: #C41E24; -fx-padding: 15 20; -fx-spacing: 20;"
+          prefHeight="70">
+
+        <Label text="ПромГазСервис"
+               style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- КНОПКА ВОЙТИ - добавлен обработчик -->
+        <Button text="Войти"
+                onAction="#handleLogin"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-border-color: white; -fx-border-radius: 5; -fx-padding: 8 20; -fx-cursor: hand;"/>
+
+        <!-- КНОПКА РЕГИСТРАЦИЯ - добавлен обработчик -->
+        <Button text="Регистрация"
+                onAction="#handleRegister"
+                style="-fx-background-color: white; -fx-text-fill: #C41E24; -fx-font-size: 14px; -fx-padding: 8 20; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- Поиск -->
+    <VBox style="-fx-background-color: white; -fx-padding: 10 0;">
+        <Label text="ТОВАРЫ"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #C41E24; -fx-padding: 10 20 5 20;"/>
+
+        <HBox alignment="CENTER" style="-fx-padding: 0 20 10 20;">
+            <TextField fx:id="searchField" promptText="Поиск товара..."
+                       style="-fx-background-color: white; -fx-text-fill: black; -fx-pref-width: 500; -fx-padding: 10 15; -fx-font-size: 14px; -fx-border-color: #C41E24; -fx-border-radius: 25; -fx-background-radius: 25; -fx-border-width: 2;"/>
+            <Button fx:id="searchButton" text="Найти"
+                    style="-fx-background-color: #C41E24; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 25; -fx-margin-left: 10; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Товары -->
+    <ScrollPane fitToWidth="true"
+                VBox.vgrow="ALWAYS"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                style="-fx-background-color: white; -fx-padding: 0; -fx-background: white; -fx-border-color: white;">
+
+        <TilePane fx:id="productGrid"
+                  prefColumns="4"
+                  hgap="20"
+                  vgap="20"
+                  style="-fx-padding: 0 20 20 20; -fx-background-color: white;"
+                  prefTileWidth="280"/>
+
+    </ScrollPane>
+
+</VBox>

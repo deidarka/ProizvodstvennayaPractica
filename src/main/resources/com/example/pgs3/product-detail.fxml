@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.pgs3.ProductDetailController"
+      style="-fx-background-color: white;">
+
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 15 20;">
+        <Button text="← Назад"
+                onAction="#handleBack"
+                style="-fx-background-color: transparent; -fx-text-fill: #C41E24; -fx-font-size: 16px; -fx-cursor: hand; -fx-padding: 8 20; -fx-border-color: #C41E24; -fx-border-radius: 5;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <HBox spacing="50" VBox.vgrow="ALWAYS" style="-fx-padding: 10 50 30 50;">
+
+        <!-- Левая часть - ФОТО -->
+        <VBox alignment="CENTER" spacing="20" style="-fx-pref-width: 400;">
+            <ImageView fx:id="detailImage"
+                       fitWidth="350"
+                       fitHeight="350"
+                       preserveRatio="true"
+                       style="-fx-background-color: #f9f9f9; -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 20;"/>
+
+            <Label fx:id="detailPrice"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #C41E24;"/>
+
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="🛒 В корзину"
+                        style="-fx-background-color: #C41E24; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 12 40; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                <Button text="❤️ В избранное"
+                        style="-fx-background-color: transparent; -fx-text-fill: #C41E24; -fx-font-size: 16px; -fx-padding: 12 30; -fx-border-color: #C41E24; -fx-border-radius: 5; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Правая часть - ИНФОРМАЦИЯ -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS" style="-fx-padding: 0 0 0 30;">
+
+            <Label fx:id="detailName"
+                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #C41E24;"
+                   wrapText="true"/>
+
+            <Separator style="-fx-background-color: #e0e0e0; -fx-pref-height: 2;"/>
+
+            <Label text="Описание"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+
+            <Label fx:id="detailDescription"
+                   wrapText="true"
+                   style="-fx-font-size: 16px; -fx-text-fill: #555555; -fx-padding: 5 0 10 0;"
+                   prefHeight="80"/>
+
+            <Separator style="-fx-background-color: #e0e0e0; -fx-pref-height: 2;"/>
+
+            <VBox spacing="8" style="-fx-padding: 10 0;">
+                <Label text="Характеристики"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+
+                <GridPane hgap="20" vgap="10" style="-fx-padding: 10 0;">
+                    <Label text="Артикул:" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 15px;"/>
+                    <Label fx:id="detailArticle" style="-fx-text-fill: #555555; -fx-font-size: 15px;" GridPane.columnIndex="1"/>
+
+                    <Label text="Производитель:" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 15px;" GridPane.rowIndex="1"/>
+                    <Label fx:id="detailManufacturer" style="-fx-text-fill: #555555; -fx-font-size: 15px;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Наличие:" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 15px;" GridPane.rowIndex="2"/>
+                    <Label fx:id="detailStock" style="-fx-font-size: 15px;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+</VBox>

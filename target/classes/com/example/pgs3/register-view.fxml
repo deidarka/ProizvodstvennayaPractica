@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.pgs3.RegisterController"
+      alignment="CENTER"
+      spacing="15"
+      style="-fx-background-color: white;">
+
+    <VBox alignment="CENTER" spacing="20" style="-fx-padding: 40; -fx-max-width: 400; -fx-min-width: 400;">
+
+        <Label text="ПромГазСервис"
+               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #C41E24;"/>
+
+        <Label text="Регистрация"
+               style="-fx-font-size: 20px; -fx-text-fill: #333333;"/>
+
+        <Separator style="-fx-background-color: #C41E24; -fx-pref-height: 2;"/>
+
+        <VBox spacing="5" style="-fx-pref-width: 350;">
+            <Label text="Логин" style="-fx-font-size: 14px; -fx-text-fill: #333333; -fx-font-weight: bold;"/>
+            <TextField fx:id="loginField" promptText="Придумайте логин"
+                       style="-fx-padding: 10; -fx-border-color: #C41E24; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-width: 2;"/>
+        </VBox>
+
+        <VBox spacing="5" style="-fx-pref-width: 350;">
+            <Label text="Пароль" style="-fx-font-size: 14px; -fx-text-fill: #333333; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="passwordField" promptText="Придумайте пароль"
+                           style="-fx-padding: 10; -fx-border-color: #C41E24; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-width: 2;"/>
+        </VBox>
+
+        <VBox spacing="5" style="-fx-pref-width: 350;">
+            <Label text="Email" style="-fx-font-size: 14px; -fx-text-fill: #333333; -fx-font-weight: bold;"/>
+            <TextField fx:id="emailField" promptText="Введите email"
+                       style="-fx-padding: 10; -fx-border-color: #C41E24; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-width: 2;"/>
+        </VBox>
+
+        <VBox spacing="5" style="-fx-pref-width: 350;">
+            <Label text="Номер телефона" style="-fx-font-size: 14px; -fx-text-fill: #333333; -fx-font-weight: bold;"/>
+            <TextField fx:id="phoneField" promptText="+7 (999) 123-45-67"
+                       style="-fx-padding: 10; -fx-border-color: #C41E24; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-width: 2;"/>
+        </VBox>
+
+        <Button text="Зарегистрироваться"
+                onAction="#handleRegister"
+                style="-fx-background-color: #C41E24; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 10 30; -fx-background-radius: 5; -fx-cursor: hand; -fx-pref-width: 350;"/>
+
+        <Button text="Назад"
+                onAction="#handleBack"
+                style="-fx-background-color: transparent; -fx-text-fill: #666666; -fx-font-size: 14px; -fx-cursor: hand; -fx-underline: true;"/>
+
+        <Label fx:id="messageLabel" style="-fx-text-fill: #C41E24; -fx-font-size: 14px;" visible="false"/>
+    </VBox>
+
+</VBox>
